@@ -1,0 +1,9 @@
+{
+  "name": "Help Me",
+  "description": "Professional emergency response app with one-touch panic alerts, real-time location sharing, and secure emergency coordination chat.",
+  "requestFramePermissions": [
+    "geolocation",
+    "microphone"
+  ],
+  "majorCapabilities": []
+}

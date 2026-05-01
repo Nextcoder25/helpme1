@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account details and emergency settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "emergencyContacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "phone": { "type": "string" },
+              "relationship": { "type": "string" }
+            }
+          }
+        }
+      },
+      "required": ["uid"]
+    },
+    "Alert": {
+      "title": "Emergency Alert",
+      "description": "Active or past emergency sessions",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "resolved"] },
+        "currentLocation": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "message": { "type": "string" }
+      },
+      "required": ["userId", "status", "createdAt"]
+    },
+    "LocationBreadcrumb": {
+      "title": "Location Breadcrumb",
+      "description": "Historical location point for an active alert",
+      "type": "object",
+      "properties": {
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lat", "lng", "timestamp"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "Real-time communication during emergency",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "text", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and settings"
+    },
+    "/alerts/{alertId}": {
+      "schema": "Alert",
+      "description": "Emergency alert sessions"
+    },
+    "/alerts/{alertId}/locations/{locationId}": {
+      "schema": "LocationBreadcrumb",
+      "description": "Location tracking history for an alert"
+    },
+    "/alerts/{alertId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Coordination messages for an alert"
+    }
+  }
+}
